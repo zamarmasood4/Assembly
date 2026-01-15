@@ -1,0 +1,46 @@
+.model small
+.stack 100h
+.data
+msg3 db 0ah,0dh,"Quotient and Remainder Respectively: $"
+.code
+mov ax,@data
+mov ds,ax
+;to get dividend from user
+mov ah,1
+int 21h
+mov ah,0 
+sub ax,48 
+mov bx,ax
+
+;to get divisor from user
+mov ah,1
+int 21h
+mov ah,0
+sub ax,48
+mov cx,ax
+
+mov dx,0
+mov ax,bx
+div cx
+mov cx,ax
+mov bx,dx
+
+mov dx,offset msg3
+mov ah,09h
+int 21h 
+;quotient
+mov dx,cx
+add dx,48
+mov ah,2
+int 21h
+
+ 
+;remainder
+mov dx,bx
+add dx,48
+mov ah,2
+int 21h
+
+mov ah,4ch
+int 21h
+end

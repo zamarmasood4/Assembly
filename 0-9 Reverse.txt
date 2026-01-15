@@ -1,0 +1,22 @@
+.model small
+.stack 100h
+.data
+msg3 db 0ah,0dh,"Numbers in Reverse 0-9: $"
+.code
+mov ax,@data
+mov ds,ax  
+mov dx,offset msg3
+mov ah,09h
+int 21h 
+mov cx,9
+
+lopp:
+mov dx,cx
+add dx,48
+mov ah,2
+int 21h
+loop lopp
+
+mov ah,4ch
+int 21h
+end
